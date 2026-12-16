@@ -1,26 +1,198 @@
-* {
-  margin: 0;
-  padding: 0;
-}
-.mycolor {
-  background-color: rgb(31, 31, 31);
-}
-.app-container {
+.x-shell {
   display: flex;
-}
-.content {
-  width: 100%;
-}
-
-.navbar {
-  width: 100%;
-  height: 50px; /* Set the width of the div */
-  /* Set the height of the div */
-  background-color: #ffffff; /* Background color of the div */
-  box-shadow: inset 0px 10px 15px rgba(10, 10, 10, 0.2); /* Inner shadow only on the top */
-}
-.active {
-  background-color: #1c1b1b !important;
+  justify-content: center;
+  min-height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 12px;
 }
 
-/* Center the logo and navbar icons on the left side  */
+/* Left Sidebar */
+.x-left-rail {
+  width: 260px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 16px 16px 8px;
+}
+
+.x-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px 12px 14px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--x-text);
+  font-size: 1.2rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  width: fit-content;
+}
+
+.x-nav-pill:hover {
+  background-color: rgba(231, 233, 234, 0.1);
+}
+
+.x-nav-pill.active {
+  font-weight: 700;
+}
+
+.x-post-cta {
+  width: 90%;
+  margin-top: 14px;
+  padding: 14px 24px;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--x-blue);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.x-post-cta:hover {
+  background-color: var(--x-blue-hover);
+}
+
+/* Center Timeline Column */
+.x-center-feed {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  border-left: 1px solid var(--x-border);
+  border-right: 1px solid var(--x-border);
+}
+
+.x-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--x-border);
+}
+
+.x-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--x-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 15px 0;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.x-tab-btn:hover {
+  background-color: rgba(231, 233, 234, 0.08);
+  color: var(--x-text);
+}
+
+.x-tab-btn.active {
+  color: var(--x-text);
+  font-weight: 700;
+}
+
+.x-tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--x-blue);
+}
+
+/* Right Discovery Sidebar */
+.x-right-rail {
+  width: 350px;
+  flex-shrink: 0;
+  padding: 8px 0 24px 28px;
+}
+
+.x-right-sticky {
+  position: sticky;
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.x-widget-card {
+  background-color: var(--x-surface);
+  border: 1px solid var(--x-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.x-widget-item {
+  padding: 12px 16px;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.x-widget-item:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Modal Overlay */
+.x-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(91, 112, 131, 0.4);
+  z-index: 1050;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 5vh;
+}
+
+.x-modal-card {
+  width: 100%;
+  max-width: 560px;
+  background-color: #000000;
+  border: 1px solid var(--x-border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 0 12px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .x-right-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .x-left-rail {
+    width: 72px;
+    align-items: center;
+    padding: 10px 4px;
+  }
+  .x-nav-label {
+    display: none;
+  }
+  .x-nav-pill {
+    padding: 12px;
+  }
+  .x-post-cta {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
