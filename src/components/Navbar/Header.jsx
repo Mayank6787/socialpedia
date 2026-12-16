@@ -102,17 +102,30 @@ const Header = ({ searchQuery, setSearchQuery, onSelectTag }) => {
                   href={article.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="d-flex align-items-center justify-content-between gap-2 x-widget-item text-decoration-none"
+                  className="d-flex align-items-start justify-content-between gap-3 x-widget-item text-decoration-none"
                 >
-                  <div className="min-w-0">
+                  <div className="flex-grow-1 min-w-0">
                     <div
-                      className="fw-bold text-truncate"
-                      style={{ color: "#e7e9ea", fontSize: "0.88rem" }}
+                      className="fw-bold mb-1"
+                      style={{
+                        color: "#e7e9ea",
+                        fontSize: "0.86rem",
+                        lineHeight: "1.35",
+                        display: "-webkit-box",
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: "vertical",
+                        overflow: "hidden",
+                        wordBreak: "break-word",
+                      }}
                     >
                       {article.title}
                     </div>
-                    <div style={{ color: "#71767b", fontSize: "0.78rem" }}>
-                      @{article.user?.username || "dev"} · {article.reading_time_minutes || 3} min read
+                    <div
+                      className="text-truncate"
+                      style={{ color: "#71767b", fontSize: "0.76rem" }}
+                    >
+                      @{article.user?.username || "dev"} ·{" "}
+                      {article.reading_time_minutes || 3} min read
                     </div>
                   </div>
                   {thumb && (
